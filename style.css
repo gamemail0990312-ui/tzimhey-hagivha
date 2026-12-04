@@ -194,20 +194,25 @@ header {
   flex-wrap: wrap;
 }
 .nav-links button {
-  background: none;
+  display: inline-block;
+  background: #081c15;
   border: none;
   padding: 8px 14px;
   font-size: 1rem;
   font-weight: 600;
-  color: var(--text);
+  color: #ffffff;
   cursor: pointer;
   border-radius: 20px;
   transition: 0.2s;
 }
-.nav-links button.active,
 .nav-links button:hover {
-  background: var(--primary);
-  color: #fff;
+  background: #05120d;
+  color: #ffffff;
+}
+.nav-links button.active {
+  background: #1b4332;
+  outline: 2px solid #52b788;
+  color: #ffffff;
 }
 .header-actions {
   display: flex;

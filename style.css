@@ -277,19 +277,11 @@ header {
   transform: translateY(-4px);
   box-shadow: 0 10px 20px rgba(0,0,0,0.08);
 }
-.badge {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  background: var(--danger);
-  color: #fff;
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-size: 0.8rem;
+.status-text {
+  color: #000000;
+  font-size: 0.9rem;
   font-weight: bold;
-}
-.badge.new {
-  background: var(--primary);
+  margin-bottom: 4px;
 }
 .card img {
   width: 100%;

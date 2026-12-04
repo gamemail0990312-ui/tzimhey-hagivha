@@ -56,8 +56,16 @@
     </div>
     <div class="cart-items" id="cartItems"></div>
     <div class="cart-footer">
-      <div style="display:flex;justify-content:space-between;font-weight:bold;font-size:1.15rem;">
-        <span>סה״כ משוער:</span>
+      <div style="font-size:0.9rem;color:#4b5563;margin-bottom:6px;display:flex;justify-content:space-between;">
+        <span>סה״כ צמחים (בסיס):</span>
+        <span>₪<span id="cartBaseTotal">0</span></span>
+      </div>
+      <div style="font-size:0.9rem;color:#4b5563;margin-bottom:8px;display:flex;justify-content:space-between;">
+        <span>סה״כ תוספות (עציץ, אדמה, אבנים):</span>
+        <span>₪<span id="cartAddonsTotal">0</span></span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-weight:bold;font-size:1.15rem;border-top:1px solid #e5e7eb;padding-top:8px;">
+        <span>סה״כ כולל לתשלום:</span>
         <span>₪<span id="cartTotal">0</span></span>
       </div>
       <button class="checkout-btn" onclick="openOrderSendModal()">📩 שלח הזמנה לקבלת פרטים ומלאי</button>
@@ -105,7 +113,6 @@
     const plantId = parseInt(params.get('id'));
     const plant = plantsData.find(p => p.id === plantId) || plantsData[0];
 
-    let selectedSize = plant.sizes[0];
     let selectedPot = { name: "עציץ פלסטיק רגיל", price: 0 };
     let selectedSoil = { name: "אדמה טבעית מההר", price: 1 };
     let hasStones = false;
@@ -113,14 +120,22 @@
     let cart = JSON.parse(localStorage.getItem('plantCart')) || [];
     let fontScale = 100;
 
+    function getAddonsPrice() {
+      return selectedPot.price + selectedSoil.price + (hasStones ? 5 : 0);
+    }
+
     function getUnitPrice() {
-      return plant.price + selectedPot.price + selectedSoil.price + (hasStones ? 5 : 0);
+      return plant.price + getAddonsPrice();
     }
 
     function updateDisplayedPrice() {
       const priceEl = document.getElementById('dynamicPrice');
+      const breakdownEl = document.getElementById('priceBreakdown');
       if (priceEl) {
         priceEl.textContent = `₪${getUnitPrice()}`;
+      }
+      if (breakdownEl) {
+        breakdownEl.textContent = `(מחיר צמח: ₪${plant.price} + תוספות: ₪${getAddonsPrice()})`;
       }
     }
 
@@ -136,6 +151,9 @@
             <div style="margin:12px 0;">
               <span class="price" id="dynamicPrice" style="font-size:1.8rem;">₪${getUnitPrice()}</span>
               ${plant.oldPrice ? `<span class="old-price" style="font-size:1.1rem;">₪${plant.oldPrice}</span>` : ''}
+              <div id="priceBreakdown" style="font-size:0.9rem;color:#4b5563;margin-top:4px;">
+                (מחיר צמח: ₪${plant.price} + תוספות: ₪${getAddonsPrice()})
+              </div>
             </div>
             <p style="margin-bottom:15px;">${plant.description}</p>
 
@@ -145,19 +163,9 @@
               💧 <b>השקיה:</b> ${plant.water}
             </div>
 
-            <!-- בחירת גודל -->
-            <div class="option-group">
-              <span class="option-group-title">1. בחר גודל צמח:</span>
-              <div class="size-options" id="sizeOptions">
-                ${plant.sizes.map((s, i) => `
-                  <button class="size-btn ${i === 0 ? 'selected' : ''}" onclick="selectSize('${s}', this)">${s}</button>
-                `).join('')}
-              </div>
-            </div>
-
             <!-- בחירת סוג עציץ -->
             <div class="option-group">
-              <span class="option-group-title">2. בחר סוג עציץ:</span>
+              <span class="option-group-title">1. בחר סוג עציץ:</span>
               <div class="size-options" id="potOptions">
                 <button class="size-btn selected" onclick="selectPot('עציץ פלסטיק רגיל', 0, this)">עציץ פלסטיק רגיל (0 ₪)</button>
                 <button class="size-btn" onclick="selectPot('עציץ עץ מעוצב', 17, this)">עציץ עץ מעוצב (+17 ₪)</button>
@@ -166,7 +174,7 @@
 
             <!-- בחירת סוג אדמה -->
             <div class="option-group">
-              <span class="option-group-title">3. בחר סוג אדמה:</span>
+              <span class="option-group-title">2. בחר סוג אדמה:</span>
               <div class="size-options" id="soilOptions">
                 <button class="size-btn selected" onclick="selectSoil('אדמה טבעית מההר', 1, this)">אדמה טבעית מההר (+1 ₪)</button>
                 <button class="size-btn" onclick="selectSoil('אדמת גן (אדמה שחורה / משובחת)', 4, this)">אדמת גן - שחורה / משובחת (+4 ₪)</button>
@@ -185,12 +193,6 @@
           </div>
         </div>
       `;
-    }
-
-    function selectSize(size, btn) {
-      selectedSize = size;
-      document.querySelectorAll('#sizeOptions .size-btn').forEach(b => b.classList.remove('selected'));
-      btn.classList.add('selected');
     }
 
     function selectPot(name, price, btn) {
@@ -213,13 +215,13 @@
     }
 
     function addCurrentToCart() {
+      const addonsPrice = getAddonsPrice();
       const unitPrice = getUnitPrice();
       const potLabel = `${selectedPot.name} (${selectedPot.price === 0 ? '0 ₪' : '+' + selectedPot.price + ' ₪'})`;
       const soilLabel = `${selectedSoil.name} (+${selectedSoil.price} ₪)`;
 
       const existing = cart.find(item =>
         item.id === plant.id &&
-        item.size === selectedSize &&
         item.pot === potLabel &&
         item.soil === soilLabel &&
         item.stones === hasStones
@@ -231,10 +233,11 @@
         cart.push({
           id: plant.id,
           name: plant.name,
-          size: selectedSize,
           pot: potLabel,
           soil: soilLabel,
           stones: hasStones,
+          basePrice: plant.price,
+          addonsPrice: addonsPrice,
           unitPrice: unitPrice,
           qty: 1
         });
@@ -253,9 +256,13 @@
       localStorage.setItem('plantCart', JSON.stringify(cart));
       const container = document.getElementById('cartItems');
       const countEl = document.getElementById('cartCount');
+      const baseTotalEl = document.getElementById('cartBaseTotal');
+      const addonsTotalEl = document.getElementById('cartAddonsTotal');
       const totalEl = document.getElementById('cartTotal');
 
       container.innerHTML = '';
+      let baseSum = 0;
+      let addonsSum = 0;
       let total = 0;
       let count = 0;
 
@@ -263,20 +270,29 @@
         container.innerHTML = '<p style="color:#6b7280;text-align:center;margin-top:20px;">הסל ריק כרגע.</p>';
       } else {
         cart.forEach((item, idx) => {
-          total += item.unitPrice * item.qty;
+          const itemBase = (item.basePrice !== undefined ? item.basePrice : item.unitPrice) * item.qty;
+          const itemAddons = (item.addonsPrice || 0) * item.qty;
+          const itemFull = item.unitPrice * item.qty;
+
+          baseSum += itemBase;
+          addonsSum += itemAddons;
+          total += itemFull;
           count += item.qty;
+
           container.innerHTML += `
             <div class="cart-item">
               <div style="font-size:0.9rem;">
                 <strong>${item.name}</strong> (x${item.qty})<br>
                 <small style="color:#4b5563;">
-                  גודל: ${item.size}<br>
-                  עציץ: ${item.pot} | אדמה: ${item.soil}<br>
-                  ${item.stones ? 'אבנים לייצוב: כן (+5 ₪)' : 'ללא אבנים לייצוב'}
+                  • מחיר צמח בסיס: ₪${item.basePrice !== undefined ? item.basePrice : item.unitPrice}<br>
+                  • עציץ: ${item.pot}<br>
+                  • אדמה: ${item.soil}<br>
+                  • אבנים לייצוב: ${item.stones ? 'כן (+5 ₪)' : 'ללא (0 ₪)'}<br>
+                  • סה״כ תוספות ליחידה: +₪${item.addonsPrice || 0}
                 </small>
               </div>
               <div style="text-align:left;white-space:nowrap;">
-                <strong>₪${item.unitPrice * item.qty}</strong><br>
+                <strong>₪${itemFull}</strong><br>
                 <button onclick="removeFromCart(${idx})" style="background:none;border:none;color:#dc2626;cursor:pointer;margin-top:4px;">🗑️ הסר</button>
               </div>
             </div>
@@ -285,6 +301,8 @@
       }
 
       countEl.textContent = count;
+      baseTotalEl.textContent = baseSum;
+      addonsTotalEl.textContent = addonsSum;
       totalEl.textContent = total;
     }
 
@@ -299,14 +317,15 @@
         const sub = item.unitPrice * item.qty;
         total += sub;
         lines.push(`${index + 1}. ${item.name} (כמות: ${item.qty})`);
-        lines.push(`   • גודל: ${item.size}`);
+        lines.push(`   • מחיר צמח בסיס: ₪${item.basePrice !== undefined ? item.basePrice : item.unitPrice}`);
         lines.push(`   • סוג עציץ: ${item.pot}`);
         lines.push(`   • סוג אדמה: ${item.soil}`);
-        lines.push(`   • תוספת אבנים לייצוב: ${item.stones ? 'כן' : 'לא'}`);
-        lines.push(`   • מחיר: ₪${sub}`);
+        lines.push(`   • תוספת אבנים לייצוב: ${item.stones ? 'כן (+5 ₪)' : 'לא'}`);
+        lines.push(`   • סה״כ תוספות ליחידה: ₪${item.addonsPrice || 0}`);
+        lines.push(`   • מחיר סופי לפריט: ₪${sub}`);
         lines.push("");
       });
-      lines.push(`סה"כ משוער: ₪${total}`);
+      lines.push(`סה"כ כולל לתשלום: ₪${total}`);
       return lines.join("\n");
     }
 

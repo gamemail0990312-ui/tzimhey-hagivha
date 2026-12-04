@@ -1,4 +1,4 @@
-:root {
+ְְְְ:root {
   --primary: #2d6a4f;
   --primary-dark: #1b4332;
   --accent: #52b788;
@@ -134,8 +134,9 @@ body.highlight-headings h3 {
 .float-btn {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 12px 16px;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 18px;
   border-radius: 50px;
   color: #fff;
   text-decoration: none;
@@ -154,6 +155,12 @@ body.highlight-headings h3 {
 }
 .float-phone {
   background: #0284c7;
+}
+.wa-icon {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+  flex-shrink: 0;
 }
 
 /* כותרת וניווט */
@@ -396,6 +403,10 @@ header {
   font-weight: bold;
   cursor: pointer;
   margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 .checkout-btn:hover {
   background: var(--primary-dark);
@@ -430,8 +441,10 @@ header {
   left: 16px;
   background: none;
   border: none;
-  font-size: 1.3rem;
+  font-size: 1.1rem;
+  font-weight: bold;
   cursor: pointer;
+  color: var(--muted);
 }
 .send-options-grid {
   display: flex;

@@ -75,8 +75,16 @@
     </div>
     <div class="cart-items" id="cartItems"></div>
     <div class="cart-footer">
-      <div style="display:flex;justify-content:space-between;font-weight:bold;font-size:1.15rem;">
-        <span>סה״כ משוער:</span>
+      <div style="font-size:0.9rem;color:#4b5563;margin-bottom:6px;display:flex;justify-content:space-between;">
+        <span>סה״כ צמחים (בסיס):</span>
+        <span>₪<span id="cartBaseTotal">0</span></span>
+      </div>
+      <div style="font-size:0.9rem;color:#4b5563;margin-bottom:8px;display:flex;justify-content:space-between;">
+        <span>סה״כ תוספות (עציץ, אדמה, אבנים):</span>
+        <span>₪<span id="cartAddonsTotal">0</span></span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-weight:bold;font-size:1.15rem;border-top:1px solid #e5e7eb;padding-top:8px;">
+        <span>סה״כ כולל לתשלום:</span>
         <span>₪<span id="cartTotal">0</span></span>
       </div>
       <button class="checkout-btn" onclick="openOrderSendModal()">📩 שלח הזמנה לקבלת פרטים ומלאי</button>
@@ -158,7 +166,7 @@
             <div class="care-tags">☀️ ${plant.light} | 💧 ${plant.water}</div>
             <div class="price-row">
               <div>
-                <span class="price">החל מ-₪${plant.price}</span>
+                <span class="price">₪${plant.price}</span>
                 ${plant.oldPrice ? `<span class="old-price">₪${plant.oldPrice}</span>` : ''}
               </div>
               <a href="product.html?id=${plant.id}" class="btn-add">בחר אפשרויות</a>
@@ -185,9 +193,13 @@
       localStorage.setItem('plantCart', JSON.stringify(cart));
       const container = document.getElementById('cartItems');
       const countEl = document.getElementById('cartCount');
+      const baseTotalEl = document.getElementById('cartBaseTotal');
+      const addonsTotalEl = document.getElementById('cartAddonsTotal');
       const totalEl = document.getElementById('cartTotal');
 
       container.innerHTML = '';
+      let baseSum = 0;
+      let addonsSum = 0;
       let total = 0;
       let count = 0;
 
@@ -195,20 +207,29 @@
         container.innerHTML = '<p style="color:#6b7280;text-align:center;margin-top:20px;">הסל ריק כרגע.</p>';
       } else {
         cart.forEach((item, idx) => {
-          total += item.unitPrice * item.qty;
+          const itemBase = (item.basePrice !== undefined ? item.basePrice : item.unitPrice) * item.qty;
+          const itemAddons = (item.addonsPrice || 0) * item.qty;
+          const itemFull = item.unitPrice * item.qty;
+
+          baseSum += itemBase;
+          addonsSum += itemAddons;
+          total += itemFull;
           count += item.qty;
+
           container.innerHTML += `
             <div class="cart-item">
               <div style="font-size:0.9rem;">
                 <strong>${item.name}</strong> (x${item.qty})<br>
                 <small style="color:#4b5563;">
-                  גודל: ${item.size}<br>
-                  עציץ: ${item.pot} | אדמה: ${item.soil}<br>
-                  ${item.stones ? 'אבנים לייצוב: כן (+5 ₪)' : 'ללא אבנים לייצוב'}
+                  • מחיר צמח בסיס: ₪${item.basePrice !== undefined ? item.basePrice : item.unitPrice}<br>
+                  • עציץ: ${item.pot}<br>
+                  • אדמה: ${item.soil}<br>
+                  • אבנים לייצוב: ${item.stones ? 'כן (+5 ₪)' : 'ללא (0 ₪)'}<br>
+                  • סה״כ תוספות ליחידה: +₪${item.addonsPrice || 0}
                 </small>
               </div>
               <div style="text-align:left;white-space:nowrap;">
-                <strong>₪${item.unitPrice * item.qty}</strong><br>
+                <strong>₪${itemFull}</strong><br>
                 <button onclick="removeFromCart(${idx})" style="background:none;border:none;color:#dc2626;cursor:pointer;margin-top:4px;">🗑️ הסר</button>
               </div>
             </div>
@@ -217,6 +238,8 @@
       }
 
       countEl.textContent = count;
+      baseTotalEl.textContent = baseSum;
+      addonsTotalEl.textContent = addonsSum;
       totalEl.textContent = total;
     }
 
@@ -231,14 +254,15 @@
         const sub = item.unitPrice * item.qty;
         total += sub;
         lines.push(`${index + 1}. ${item.name} (כמות: ${item.qty})`);
-        lines.push(`   • גודל: ${item.size}`);
+        lines.push(`   • מחיר צמח בסיס: ₪${item.basePrice !== undefined ? item.basePrice : item.unitPrice}`);
         lines.push(`   • סוג עציץ: ${item.pot}`);
         lines.push(`   • סוג אדמה: ${item.soil}`);
-        lines.push(`   • תוספת אבנים לייצוב: ${item.stones ? 'כן' : 'לא'}`);
-        lines.push(`   • מחיר: ₪${sub}`);
+        lines.push(`   • תוספת אבנים לייצוב: ${item.stones ? 'כן (+5 ₪)' : 'לא'}`);
+        lines.push(`   • סה״כ תוספות ליחידה: ₪${item.addonsPrice || 0}`);
+        lines.push(`   • מחיר סופי לפריט: ₪${sub}`);
         lines.push("");
       });
-      lines.push(`סה"כ משוער: ₪${total}`);
+      lines.push(`סה"כ כולל לתשלום: ₪${total}`);
       return lines.join("\n");
     }
 

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>פרטי צמח | הגן הבוטני</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- כפתור ותפריט נגישות -->
+  <button class="a11y-toggle" onclick="toggleA11y()" aria-label="תפריט נגישות">♿ נגישות</button>
+  <div class="a11y-panel" id="a11yPanel">
+    <strong>התאמות נגישות</strong>
+    <button onclick="changeFontSize(1)">🔍 הגדל טקסט</button>
+    <button onclick="changeFontSize(-1)">🔎 הקטן טקסט</button>
+    <button onclick="toggleBodyClass('high-contrast')">🌓 ניגודיות גבוהה</button>
+    <button onclick="toggleBodyClass('grayscale')">🌫️ גווני אפור</button>
+    <button onclick="toggleBodyClass('highlight-links')">🔗 הדגשת קישורים וכפתורים</button>
+    <button onclick="toggleBodyClass('highlight-headings')">📑 הדגשת כותרות</button>
+    <button onclick="resetA11y()">🔄 איפוס הגדרות</button>
+  </div>
+
+  <header>
+    <div class="navbar">
+      <a href="index.html" class="logo">🌿 הגן הבוטני</a>
+      <a href="index.html" style="text-decoration:none;color:var(--primary);font-weight:bold;">← חזרה לקטלוג הצמחים</a>
+      <button class="cart-btn" onclick="location.href='index.html'">🛒 לסל הקניות (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
+
+  <main class="container" id="productContainer"></main>
+
+  <footer>
+    <p>© 2026 משתלת הגן הבוטני - כל הזכויות שמורות | משלוחים לכל חלקי הארץ</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const plantId = parseInt(params.get('id'));
+    const plant = plantsData.find(p => p.id === plantId) || plantsData[0];
+    let selectedSize = plant.sizes[0];
+    let cart = JSON.parse(localStorage.getItem('plantCart')) || [];
+    let fontScale = 100;
+
+    function updateCartBadge() {
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cartCount').textContent = count;
+    }
+
+    function renderProductDetail() {
+      document.title = `${plant.name} | הגן הבוטני`;
+      const container = document.getElementById('productContainer');
+      container.innerHTML = `
+        <div class="product-detail-box">
+          <img src="${plant.image}" alt="${plant.name}">
+          <div>
+            <span class="card-cat">קטגוריה: ${plant.category}</span>
+            <h1 style="font-size:2rem;margin:8px 0;">${plant.name}</h1>
+            <div style="margin:12px 0;">
+              <span class="price" style="font-size:1.7rem;">₪${plant.price}</span>
+              ${plant.oldPrice ? `<span class="old-price" style="font-size:1.1rem;">₪${plant.oldPrice}</span>` : ''}
+            </div>
+            <p style="margin-bottom:15px;">${plant.description}</p>
+
+            <div class="care-box">
+              <strong>🌱 תנאי גידול וטיפול:</strong><br>
+              ☀️ <b>תאורה:</b> ${plant.light}<br>
+              💧 <b>השקיה:</b> ${plant.water}
+            </div>
+
+            <div>
+              <strong>בחר גודל עציץ / גובה צמח:</strong>
+              <div class="size-options" id="sizeOptions">
+                ${plant.sizes.map((s, i) => `
+                  <button class="size-btn ${i === 0 ? 'selected' : ''}" onclick="selectSize('${s}', this)">${s}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <button class="checkout-btn" onclick="addCurrentToCart()">🛒 הוסף לסל הקניות</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectSize(size, btn) {
+      selectedSize = size;
+      document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+    }
+
+    function addCurrentToCart() {
+      const existing = cart.find(item => item.id === plant.id && item.size === selectedSize);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: plant.id, name: plant.name, price: plant.price, size: selectedSize, qty: 1 });
+      }
+      localStorage.setItem('plantCart', JSON.stringify(cart));
+      updateCartBadge();
+      alert(`הצמח "${plant.name}" (${selectedSize}) נוסף לסל!`);
+    }
+
+    /* פונקציות נגישות */
+    function toggleA11y() {
+      document.getElementById('a11yPanel').classList.toggle('open');
+    }
+    function changeFontSize(dir) {
+      fontScale = Math.min(140, Math.max(80, fontScale + dir * 10));
+      document.documentElement.style.fontSize = fontScale + '%';
+    }
+    function toggleBodyClass(cls) {
+      document.body.classList.toggle(cls);
+    }
+    function resetA11y() {
+      fontScale = 100;
+      document.documentElement.style.fontSize = '100%';
+      document.body.className = '';
+    }
+
+    renderProductDetail();
+    updateCartBadge();
+  </script>
+</body>
+</html>

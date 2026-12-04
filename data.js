@@ -9,7 +9,6 @@ const plantsData = [
     image: "https://images.unsplash.com/photo-1614594975525-e45190c55d0b?auto=format&fit=crop&w=600&q=80",
     light: "אור עקיף בהיר",
     water: "פעם בשבוע",
-    sizes: ["קוטר 14 ס״מ", "קוטר 19 ס״מ", "קוטר 24 ס״מ"],
     description: "צמח בית טרופי מרשים בעל עלים גדולים ומחוררים. קל לגידול ומוסיף נוכחות דרמטית לכל חלל."
   },
   {
@@ -22,7 +21,6 @@ const plantsData = [
     image: "https://images.unsplash.com/photo-1597055181300-e3633a917c9c?auto=format&fit=crop&w=600&q=80",
     light: "אור מלא ללא שמש ישירה",
     water: "כשהאדמה יבשה למגע",
-    sizes: ["גובה 60 ס״מ", "גובה 100 ס״מ", "גובה 140 ס״מ"],
     description: "עץ בית פופולרי עם עלים רחבים בצורת כינור. אידיאלי לפינות מוארות בסלון."
   },
   {
@@ -35,7 +33,6 @@ const plantsData = [
     image: "https://images.unsplash.com/photo-1593482892290-f54927ae1bb6?auto=format&fit=crop&w=600&q=80",
     light: "צל חלקי עד אור מלא",
     water: "פעם בשבועיים-שלושה",
-    sizes: ["קוטר 12 ס״מ", "קוטר 17 ס״מ"],
     description: "צמח עמיד במיוחד המטהר את האוויר ודורש תחזוקה מינימלית. מושלם למתחילים ולחדרי שינה."
   },
   {
@@ -48,7 +45,6 @@ const plantsData = [
     image: "https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80",
     light: "שמש מלאה",
     water: "בינונית",
-    sizes: ["עציץ 12 ס״מ", "עציץ 17 ס״מ"],
     description: "צמח תבלין ריחני ועמיד המתאים למרפסת שמש ולגינה. מצוין לבישול, צלייה וחליטות."
   },
   {
@@ -61,7 +57,6 @@ const plantsData = [
     image: "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=600&q=80",
     light: "שמש מלאה",
     water: "פעמיים בשבוע בקיץ",
-    sizes: ["גובה 80 ס״מ", "גובה 120 ס״מ"],
     description: "עץ זית ים-תיכוני קלאסי בעיצוב כדורי, מתאים למרפסות שמש וגינות גג."
   },
   {
@@ -74,7 +69,6 @@ const plantsData = [
     image: "https://images.unsplash.com/photo-1596547609652-9cf5d8d76921?auto=format&fit=crop&w=600&q=80",
     light: "אור בהיר / שמש חלקית",
     water: "מעט מאוד",
-    sizes: ["קוטר 13 ס״מ", "קוטר 18 ס״מ"],
     description: "סוקולנט שימושי ובריא בעל עלים בשרניים המכילים ג'ל טבעי להרגעת העור."
   },
   {
@@ -87,7 +81,6 @@ const plantsData = [
     image: "https://images.unsplash.com/photo-1618375569909-3c8616cf7733?auto=format&fit=crop&w=600&q=80",
     light: "שמש חלקית עד מלאה",
     water: "סדירה (לשמור על לחות)",
-    sizes: ["עציץ 12 ס״מ", "אדנית זוגית"],
     description: "תבלין ארומטי טרי למטבח האיטלקי, לפסטות, סלטים והכנת פסטו ביתי."
   },
   {
@@ -100,7 +93,6 @@ const plantsData = [
     image: "https://images.unsplash.com/photo-1560717789-0ac7c58ac90a?auto=format&fit=crop&w=600&q=80",
     light: "שמש מלאה",
     water: "בינונית",
-    sizes: ["קוטר 20 ס״מ", "קוטר 26 ס״מ"],
     description: "מטפס פורח בשלל צבעים עזים המעניק מראה פסטורלי וים-תיכוני למרפסת ולפרגולה."
   }
 ];

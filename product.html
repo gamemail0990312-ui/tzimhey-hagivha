@@ -10,30 +10,30 @@
 
   <!-- פס משלוחים חינם בראש האתר -->
   <div class="top-promo-bar">
-    🚚 <strong>משלוחים חינם בכל היישוב כוכב יעקב ותל ציון!</strong>
+     <strong>משלוחים חינם בכל היישוב כוכב יעקב ותל ציון!</strong>
     <span class="disclaimer"># בעל העסק רשאי לבטל את המבצע בכל רגע נתון ללא התרעה מוקדמת. המבצע אינו תקף להזמנה גדולה מדי.</span>
   </div>
 
   <!-- כפתור ותפריט נגישות -->
-  <button class="a11y-toggle" onclick="toggleA11y()" aria-label="תפריט נגישות">♿ נגישות</button>
+  <button class="a11y-toggle" onclick="toggleA11y()" aria-label="תפריט נגישות"< נגישות</button>
   <div class="a11y-panel" id="a11yPanel">
     <strong>התאמות נגישות</strong>
-    <button onclick="changeFontSize(1)">🔍 הגדל טקסט</button>
-    <button onclick="changeFontSize(-1)">🔎 הקטן טקסט</button>
-    <button onclick="toggleBodyClass('high-contrast')">🌓 ניגודיות גבוהה</button>
-    <button onclick="toggleBodyClass('grayscale')">🌫️ גווני אפור</button>
-    <button onclick="toggleBodyClass('highlight-links')">🔗 הדגשת קישורים וכפתורים</button>
-    <button onclick="toggleBodyClass('highlight-headings')">📑 הדגשת כותרות</button>
-    <button onclick="resetA11y()">🔄 איפוס הגדרות</button>
+    <button onclick="changeFontSize(1)"> הגדל טקסט</button>
+    <button onclick="changeFontSize(-1)"> הקטן טקסט</button>
+    <button onclick="toggleBodyClass('high-contrast')"> ניגודיות גבוהה</button>
+    <button onclick="toggleBodyClass('grayscale')"> גווני אפור</button>
+    <button onclick="toggleBodyClass('highlight-links')"> הדגשת קישורים וכפתורים</button>
+    <button onclick="toggleBodyClass('highlight-headings')"> הדגשת כותרות</button>
+    <button onclick="resetA11y()"> איפוס הגדרות</button>
   </div>
 
   <!-- כפתורים מרחפים: וואטסאפ וטלפון -->
   <div class="floating-contact">
     <button class="float-btn float-wa" onclick="openQuickWaModal()" aria-label="שלח הודעת וואטסאפ">
-      💬 וואטסאפ
+       וואטסאפ
     </button>
     <a href="tel:+972587693753" class="float-btn float-phone" aria-label="חייג אלינו">
-      📞 התקשר
+       התקשר
     </a>
   </div>
 
@@ -42,7 +42,7 @@
     <div class="navbar">
       <a href="index.html" class="logo">🌿 הגן הבוטני</a>
       <a href="index.html" style="text-decoration:none;color:var(--primary);font-weight:bold;">← חזרה לקטלוג הצמחים</a>
-      <button class="cart-btn" onclick="toggleCart()">🛒 סל (<span id="cartCount">0</span>)</button>
+      <button class="cart-btn" onclick="toggleCart()"> סל (<span id="cartCount">0</span>)</button>
     </div>
   </header>
 
@@ -51,7 +51,7 @@
   <!-- עגלת קניות נשלפת -->
   <aside class="cart-drawer" id="cartDrawer">
     <div class="cart-header">
-      <h3>סל הקניות שלך 🌱</h3>
+      <h3>סל הקניות שלך </h3>
       <button onclick="toggleCart()" style="background:none;border:none;font-size:1.3rem;cursor:pointer;">✖</button>
     </div>
     <div class="cart-items" id="cartItems"></div>
@@ -68,7 +68,7 @@
         <span>סה״כ כולל לתשלום:</span>
         <span>₪<span id="cartTotal">0</span></span>
       </div>
-      <button class="checkout-btn" onclick="openOrderSendModal()">📩 שלח הזמנה לקבלת פרטים ומלאי</button>
+      <button class="checkout-btn" onclick="openOrderSendModal()"> שלח הזמנה לקבלת פרטים ומלאי</button>
     </div>
   </aside>
 
@@ -76,15 +76,15 @@
   <div class="modal-overlay" id="orderSendModal">
     <div class="modal-content">
       <button class="modal-close" onclick="closeModal('orderSendModal')">✖</button>
-      <h3>שליחת הזמנה לבדיקת מלאי ופרטים 🌿</h3>
+      <h3>שליחת הזמנה לבדיקת מלאי ופרטים </h3>
       <p style="margin-top:8px;font-size:0.95rem;color:#4b5563;">בחרו את הדרך הנוחה לכם לשלוח את פרטי הסל אלינו:</p>
       <div class="rec-note">
         (מומלץ לפנות בווטסאפ או ב-SMS ליתר זמינות)
       </div>
       <div class="send-options-grid">
-        <a id="sendWaLink" href="#" target="_blank" class="send-option-btn opt-wa">💬 שליחה בווטסאפ</a>
-        <a id="sendSmsLink" href="#" class="send-option-btn opt-sms">📱 שליחה ב-SMS</a>
-        <a id="sendMailLink" href="#" class="send-option-btn opt-mail">✉️ שליחה במייל</a>
+        <a id="sendWaLink" href="#" target="_blank" class="send-option-btn opt-wa"> שליחה בווטסאפ</a>
+        <a id="sendSmsLink" href="#" class="send-option-btn opt-sms"> שליחה ב-SMS</a>
+        <a id="sendMailLink" href="#" class="send-option-btn opt-mail"> שליחה במייל</a>
       </div>
     </div>
   </div>
@@ -93,7 +93,7 @@
   <div class="modal-overlay" id="quickWaModal">
     <div class="modal-content">
       <button class="modal-close" onclick="closeModal('quickWaModal')">✖</button>
-      <h3>שליחת הודעת וואטסאפ למשתלה 💬</h3>
+      <h3>שליחת הודעת וואטסאפ למשתלה </h3>
       <p style="margin:8px 0;font-size:0.9rem;color:#4b5563;">נסחו את ההודעה שלכם ונעביר אתכם ישירות לוואטסאפ:</p>
       <textarea id="quickWaText" rows="4" style="width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-family:inherit;font-size:0.95rem;" placeholder="שלום, אשמח לברר לגבי צמחים..."></textarea>
       <button class="checkout-btn" style="background:#25d366;" onclick="sendQuickWa()">שלח הודעה בווטסאפ</button>
@@ -158,9 +158,9 @@
             <p style="margin-bottom:15px;">${plant.description}</p>
 
             <div class="care-box">
-              <strong>🌱 תנאי גידול וטיפול:</strong><br>
-              ☀️ <b>תאורה:</b> ${plant.light}<br>
-              💧 <b>השקיה:</b> ${plant.water}
+              <strong> תנאי גידול וטיפול:</strong><br>
+               <b>תאורה:</b> ${plant.light}<br>
+               <b>השקיה:</b> ${plant.water}
             </div>
 
             <!-- בחירת סוג עציץ -->
@@ -185,11 +185,11 @@
             <div class="option-group">
               <label class="checkbox-addon">
                 <input type="checkbox" id="stonesCheckbox" onchange="toggleStones(this)">
-                <span>🪨 תוספת אבנים לייצוב (+5 ₪)</span>
+                <span> תוספת אבנים לייצוב (+5 ₪)</span>
               </label>
             </div>
 
-            <button class="checkout-btn" onclick="addCurrentToCart()">🛒 הוסף לסל הקניות</button>
+            <button class="checkout-btn" onclick="addCurrentToCart()"> הוסף לסל הקניות</button>
           </div>
         </div>
       `;

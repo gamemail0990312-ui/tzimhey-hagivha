@@ -8,6 +8,12 @@
 </head>
 <body>
 
+  <!-- פס משלוחים חינם בראש האתר -->
+  <div class="top-promo-bar">
+    🚚 <strong>משלוחים חינם בכל היישוב כוכב יעקב ותל ציון!</strong>
+    <span class="disclaimer"># בעל העסק רשאי לבטל את המבצע בכל רגע נתון ללא התרעה מוקדמת. המבצע אינו תקף להזמנה גדולה מדי.</span>
+  </div>
+
   <!-- כפתור ותפריט נגישות -->
   <button class="a11y-toggle" onclick="toggleA11y()" aria-label="תפריט נגישות">♿ נגישות</button>
   <div class="a11y-panel" id="a11yPanel">
@@ -21,32 +27,101 @@
     <button onclick="resetA11y()">🔄 איפוס הגדרות</button>
   </div>
 
+  <!-- כפתורים מרחפים: וואטסאפ וטלפון -->
+  <div class="floating-contact">
+    <button class="float-btn float-wa" onclick="openQuickWaModal()" aria-label="שלח הודעת וואטסאפ">
+      💬 וואטסאפ
+    </button>
+    <a href="tel:+972587693753" class="float-btn float-phone" aria-label="חייג אלינו">
+      📞 התקשר
+    </a>
+  </div>
+
+  <!-- תפריט עליון -->
   <header>
     <div class="navbar">
       <a href="index.html" class="logo">🌿 הגן הבוטני</a>
       <a href="index.html" style="text-decoration:none;color:var(--primary);font-weight:bold;">← חזרה לקטלוג הצמחים</a>
-      <button class="cart-btn" onclick="location.href='index.html'">🛒 לסל הקניות (<span id="cartCount">0</span>)</button>
+      <button class="cart-btn" onclick="toggleCart()">🛒 סל (<span id="cartCount">0</span>)</button>
     </div>
   </header>
 
   <main class="container" id="productContainer"></main>
 
+  <!-- עגלת קניות נשלפת -->
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>סל הקניות שלך 🌱</h3>
+      <button onclick="toggleCart()" style="background:none;border:none;font-size:1.3rem;cursor:pointer;">✖</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div style="display:flex;justify-content:space-between;font-weight:bold;font-size:1.15rem;">
+        <span>סה״כ משוער:</span>
+        <span>₪<span id="cartTotal">0</span></span>
+      </div>
+      <button class="checkout-btn" onclick="openOrderSendModal()">📩 שלח הזמנה לקבלת פרטים ומלאי</button>
+    </div>
+  </aside>
+
+  <!-- חלונית קופצת לבחירת אופן שליחת ההזמנה -->
+  <div class="modal-overlay" id="orderSendModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('orderSendModal')">✖</button>
+      <h3>שליחת הזמנה לבדיקת מלאי ופרטים 🌿</h3>
+      <p style="margin-top:8px;font-size:0.95rem;color:#4b5563;">בחרו את הדרך הנוחה לכם לשלוח את פרטי הסל אלינו:</p>
+      <div class="rec-note">
+        (מומלץ לפנות בווטסאפ או ב-SMS ליתר זמינות)
+      </div>
+      <div class="send-options-grid">
+        <a id="sendWaLink" href="#" target="_blank" class="send-option-btn opt-wa">💬 שליחה בווטסאפ</a>
+        <a id="sendSmsLink" href="#" class="send-option-btn opt-sms">📱 שליחה ב-SMS</a>
+        <a id="sendMailLink" href="#" class="send-option-btn opt-mail">✉️ שליחה במייל</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- חלונית לניסוח הודעת וואטסאפ מהכפתור המרחף -->
+  <div class="modal-overlay" id="quickWaModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('quickWaModal')">✖</button>
+      <h3>שליחת הודעת וואטסאפ למשתלה 💬</h3>
+      <p style="margin:8px 0;font-size:0.9rem;color:#4b5563;">נסחו את ההודעה שלכם ונעביר אתכם ישירות לוואטסאפ:</p>
+      <textarea id="quickWaText" rows="4" style="width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-family:inherit;font-size:0.95rem;" placeholder="שלום, אשמח לברר לגבי צמחים..."></textarea>
+      <button class="checkout-btn" style="background:#25d366;" onclick="sendQuickWa()">שלח הודעה בווטסאפ</button>
+    </div>
+  </div>
+
   <footer>
-    <p>© 2026 משתלת הגן הבוטני - כל הזכויות שמורות | משלוחים לכל חלקי הארץ</p>
+    <p>© 2026 משתלת הגן הבוטני - כל הזכויות שמורות | כוכב יעקב ותל ציון</p>
   </footer>
 
   <script src="data.js"></script>
   <script>
+    const BUSINESS_PHONE = "972587693753";
+    const BUSINESS_EMAIL = "gamemail0990312@gmail.com";
+
     const params = new URLSearchParams(window.location.search);
     const plantId = parseInt(params.get('id'));
     const plant = plantsData.find(p => p.id === plantId) || plantsData[0];
+
     let selectedSize = plant.sizes[0];
+    let selectedPot = { name: "עציץ פלסטיק רגיל", price: 0 };
+    let selectedSoil = { name: "אדמה טבעית מההר", price: 1 };
+    let hasStones = false;
+
     let cart = JSON.parse(localStorage.getItem('plantCart')) || [];
     let fontScale = 100;
 
-    function updateCartBadge() {
-      const count = cart.reduce((sum, item) => sum + item.qty, 0);
-      document.getElementById('cartCount').textContent = count;
+    function getUnitPrice() {
+      return plant.price + selectedPot.price + selectedSoil.price + (hasStones ? 5 : 0);
+    }
+
+    function updateDisplayedPrice() {
+      const priceEl = document.getElementById('dynamicPrice');
+      if (priceEl) {
+        priceEl.textContent = `₪${getUnitPrice()}`;
+      }
     }
 
     function renderProductDetail() {
@@ -59,7 +134,7 @@
             <span class="card-cat">קטגוריה: ${plant.category}</span>
             <h1 style="font-size:2rem;margin:8px 0;">${plant.name}</h1>
             <div style="margin:12px 0;">
-              <span class="price" style="font-size:1.7rem;">₪${plant.price}</span>
+              <span class="price" id="dynamicPrice" style="font-size:1.8rem;">₪${getUnitPrice()}</span>
               ${plant.oldPrice ? `<span class="old-price" style="font-size:1.1rem;">₪${plant.oldPrice}</span>` : ''}
             </div>
             <p style="margin-bottom:15px;">${plant.description}</p>
@@ -70,13 +145,40 @@
               💧 <b>השקיה:</b> ${plant.water}
             </div>
 
-            <div>
-              <strong>בחר גודל עציץ / גובה צמח:</strong>
+            <!-- בחירת גודל -->
+            <div class="option-group">
+              <span class="option-group-title">1. בחר גודל צמח:</span>
               <div class="size-options" id="sizeOptions">
                 ${plant.sizes.map((s, i) => `
                   <button class="size-btn ${i === 0 ? 'selected' : ''}" onclick="selectSize('${s}', this)">${s}</button>
                 `).join('')}
               </div>
+            </div>
+
+            <!-- בחירת סוג עציץ -->
+            <div class="option-group">
+              <span class="option-group-title">2. בחר סוג עציץ:</span>
+              <div class="size-options" id="potOptions">
+                <button class="size-btn selected" onclick="selectPot('עציץ פלסטיק רגיל', 0, this)">עציץ פלסטיק רגיל (0 ₪)</button>
+                <button class="size-btn" onclick="selectPot('עציץ עץ מעוצב', 17, this)">עציץ עץ מעוצב (+17 ₪)</button>
+              </div>
+            </div>
+
+            <!-- בחירת סוג אדמה -->
+            <div class="option-group">
+              <span class="option-group-title">3. בחר סוג אדמה:</span>
+              <div class="size-options" id="soilOptions">
+                <button class="size-btn selected" onclick="selectSoil('אדמה טבעית מההר', 1, this)">אדמה טבעית מההר (+1 ₪)</button>
+                <button class="size-btn" onclick="selectSoil('אדמת גן (אדמה שחורה / משובחת)', 4, this)">אדמת גן - שחורה / משובחת (+4 ₪)</button>
+              </div>
+            </div>
+
+            <!-- תוספת אבנים לייצוב -->
+            <div class="option-group">
+              <label class="checkbox-addon">
+                <input type="checkbox" id="stonesCheckbox" onchange="toggleStones(this)">
+                <span>🪨 תוספת אבנים לייצוב (+5 ₪)</span>
+              </label>
             </div>
 
             <button class="checkout-btn" onclick="addCurrentToCart()">🛒 הוסף לסל הקניות</button>
@@ -87,20 +189,156 @@
 
     function selectSize(size, btn) {
       selectedSize = size;
-      document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+      document.querySelectorAll('#sizeOptions .size-btn').forEach(b => b.classList.remove('selected'));
       btn.classList.add('selected');
     }
 
+    function selectPot(name, price, btn) {
+      selectedPot = { name, price };
+      document.querySelectorAll('#potOptions .size-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      updateDisplayedPrice();
+    }
+
+    function selectSoil(name, price, btn) {
+      selectedSoil = { name, price };
+      document.querySelectorAll('#soilOptions .size-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      updateDisplayedPrice();
+    }
+
+    function toggleStones(checkbox) {
+      hasStones = checkbox.checked;
+      updateDisplayedPrice();
+    }
+
     function addCurrentToCart() {
-      const existing = cart.find(item => item.id === plant.id && item.size === selectedSize);
+      const unitPrice = getUnitPrice();
+      const potLabel = `${selectedPot.name} (${selectedPot.price === 0 ? '0 ₪' : '+' + selectedPot.price + ' ₪'})`;
+      const soilLabel = `${selectedSoil.name} (+${selectedSoil.price} ₪)`;
+
+      const existing = cart.find(item =>
+        item.id === plant.id &&
+        item.size === selectedSize &&
+        item.pot === potLabel &&
+        item.soil === soilLabel &&
+        item.stones === hasStones
+      );
+
       if (existing) {
         existing.qty += 1;
       } else {
-        cart.push({ id: plant.id, name: plant.name, price: plant.price, size: selectedSize, qty: 1 });
+        cart.push({
+          id: plant.id,
+          name: plant.name,
+          size: selectedSize,
+          pot: potLabel,
+          soil: soilLabel,
+          stones: hasStones,
+          unitPrice: unitPrice,
+          qty: 1
+        });
       }
+
+      saveAndRenderCart();
+      document.getElementById('cartDrawer').classList.add('open');
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      saveAndRenderCart();
+    }
+
+    function saveAndRenderCart() {
       localStorage.setItem('plantCart', JSON.stringify(cart));
-      updateCartBadge();
-      alert(`הצמח "${plant.name}" (${selectedSize}) נוסף לסל!`);
+      const container = document.getElementById('cartItems');
+      const countEl = document.getElementById('cartCount');
+      const totalEl = document.getElementById('cartTotal');
+
+      container.innerHTML = '';
+      let total = 0;
+      let count = 0;
+
+      if (cart.length === 0) {
+        container.innerHTML = '<p style="color:#6b7280;text-align:center;margin-top:20px;">הסל ריק כרגע.</p>';
+      } else {
+        cart.forEach((item, idx) => {
+          total += item.unitPrice * item.qty;
+          count += item.qty;
+          container.innerHTML += `
+            <div class="cart-item">
+              <div style="font-size:0.9rem;">
+                <strong>${item.name}</strong> (x${item.qty})<br>
+                <small style="color:#4b5563;">
+                  גודל: ${item.size}<br>
+                  עציץ: ${item.pot} | אדמה: ${item.soil}<br>
+                  ${item.stones ? 'אבנים לייצוב: כן (+5 ₪)' : 'ללא אבנים לייצוב'}
+                </small>
+              </div>
+              <div style="text-align:left;white-space:nowrap;">
+                <strong>₪${item.unitPrice * item.qty}</strong><br>
+                <button onclick="removeFromCart(${idx})" style="background:none;border:none;color:#dc2626;cursor:pointer;margin-top:4px;">🗑️ הסר</button>
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      countEl.textContent = count;
+      totalEl.textContent = total;
+    }
+
+    function toggleCart() {
+      document.getElementById('cartDrawer').classList.toggle('open');
+    }
+
+    function buildOrderMessage() {
+      let total = 0;
+      let lines = ["שלום! אשמח לקבל פרטים ובדיקת מלאי עבור ההזמנה הבאה מהאתר:", ""];
+      cart.forEach((item, index) => {
+        const sub = item.unitPrice * item.qty;
+        total += sub;
+        lines.push(`${index + 1}. ${item.name} (כמות: ${item.qty})`);
+        lines.push(`   • גודל: ${item.size}`);
+        lines.push(`   • סוג עציץ: ${item.pot}`);
+        lines.push(`   • סוג אדמה: ${item.soil}`);
+        lines.push(`   • תוספת אבנים לייצוב: ${item.stones ? 'כן' : 'לא'}`);
+        lines.push(`   • מחיר: ₪${sub}`);
+        lines.push("");
+      });
+      lines.push(`סה"כ משוער: ₪${total}`);
+      return lines.join("\n");
+    }
+
+    function openOrderSendModal() {
+      if (cart.length === 0) {
+        alert("הסל שלך ריק! הוסף צמחים לפני שליחת הזמנה.");
+        return;
+      }
+      const message = buildOrderMessage();
+      const encodedMsg = encodeURIComponent(message);
+      const subject = encodeURIComponent("הזמנת צמחים חדשה מהאתר - בדיקת מלאי ופרטים");
+
+      document.getElementById('sendWaLink').href = `https://wa.me/${BUSINESS_PHONE}?text=${encodedMsg}`;
+      document.getElementById('sendSmsLink').href = `sms:+${BUSINESS_PHONE}?body=${encodedMsg}`;
+      document.getElementById('sendMailLink').href = `mailto:${BUSINESS_EMAIL}?subject=${subject}&body=${encodedMsg}`;
+
+      document.getElementById('orderSendModal').classList.add('open');
+    }
+
+    function openQuickWaModal() {
+      document.getElementById('quickWaModal').classList.add('open');
+    }
+
+    function sendQuickWa() {
+      const text = document.getElementById('quickWaText').value.trim();
+      const finalMsg = encodeURIComponent(text || "שלום, אשמח לקבל פרטים לגבי צמחים במשתלה.");
+      window.open(`https://wa.me/${BUSINESS_PHONE}?text=${finalMsg}`, '_blank');
+      closeModal('quickWaModal');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
     }
 
     /* פונקציות נגישות */
@@ -121,7 +359,7 @@
     }
 
     renderProductDetail();
-    updateCartBadge();
+    saveAndRenderCart();
   </script>
 </body>
 </html>

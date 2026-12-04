@@ -18,8 +18,8 @@ const plantsData = [
     price: 12,
     oldPrice: ,
     badge: "חדש",
-    image: "image/achivera.jpg",
-    light: "שמש מלאה/חצי שמש תלוי שאיזה צבע מעוניינים",
+    image: "image/yirka.jpg",
+    light: "שמש מלאה/חצי שמש תלוי",
     water: "שבועיים/פעם בשבוע",
     description: "צמח עמיד במיוחד המתפתח בקצב גדילה איטי אך בטוח."
   }

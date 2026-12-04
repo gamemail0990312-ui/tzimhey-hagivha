@@ -1,1 +1,217 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>הגן הבוטני | משתלה אונליין וצמחי בית</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
+  <!-- כפתור ותפריט נגישות -->
+  <button class="a11y-toggle" onclick="toggleA11y()" aria-label="תפריט נגישות">♿ נגישות</button>
+  <div class="a11y-panel" id="a11yPanel">
+    <strong>התאמות נגישות</strong>
+    <button onclick="changeFontSize(1)">🔍 הגדל טקסט</button>
+    <button onclick="changeFontSize(-1)">🔎 הקטן טקסט</button>
+    <button onclick="toggleBodyClass('high-contrast')">🌓 ניגודיות גבוהה</button>
+    <button onclick="toggleBodyClass('grayscale')">🌫️ גווני אפור</button>
+    <button onclick="toggleBodyClass('highlight-links')">🔗 הדגשת קישורים וכפתורים</button>
+    <button onclick="toggleBodyClass('highlight-headings')">📑 הדגשת כותרות</button>
+    <button onclick="resetA11y()">🔄 איפוס הגדרות</button>
+  </div>
+
+  <!-- תפריט עליון -->
+  <header>
+    <div class="navbar">
+      <a href="index.html" class="logo">🌿 הגן הבוטני</a>
+      <nav class="nav-links" id="categoryNav">
+        <button class="active" onclick="filterCategory('הכל', this)">כל הצמחים</button>
+        <button onclick="filterCategory('בית', this)">צמחי בית</button>
+        <button onclick="filterCategory('מרפסת', this)">מרפסת וגינה</button>
+        <button onclick="filterCategory('סוקולנטים', this)">סוקולנטים וקקטוסים</button>
+        <button onclick="filterCategory('תבלין', this)">צמחי תבלין</button>
+        <button onclick="filterCategory('מבצע', this)">🔥 מבצעים</button>
+      </nav>
+      <div class="header-actions">
+        <input type="text" id="searchInput" class="search-input" placeholder="חיפוש צמח..." oninput="renderPlants()">
+        <button class="cart-btn" onclick="toggleCart()">🛒 סל (<span id="cartCount">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- באנר -->
+  <section class="hero">
+    <h1>מכניסים את הטבע הביתה</h1>
+    <p>מבחר צמחי בית, עציצים למרפסת, סוקולנטים וצמחי תבלין טריים במשלוח עד הבית</p>
+  </section>
+
+  <!-- קטלוג הצמחים -->
+  <main class="container">
+    <div class="grid" id="plantsGrid"></div>
+  </main>
+
+  <!-- עגלת קניות נשלפת -->
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>סל הקניות שלך 🌱</h3>
+      <button onclick="toggleCart()" style="background:none;border:none;font-size:1.3rem;cursor:pointer;">✖</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div style="display:flex;justify-content:space-between;font-weight:bold;font-size:1.15rem;">
+        <span>סה״כ לתשלום:</span>
+        <span>₪<span id="cartTotal">0</span></span>
+      </div>
+      <button class="checkout-btn" onclick="checkout()">המשך להזמנה</button>
+    </div>
+  </aside>
+
+  <!-- פוטר -->
+  <footer>
+    <p>© 2026 משתלת הגן הבוטני - כל הזכויות שמורות | משלוחים לכל חלקי הארץ</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    let currentCategory = 'הכל';
+    let cart = JSON.parse(localStorage.getItem('plantCart')) || [];
+    let fontScale = 100;
+
+    function renderPlants() {
+      const grid = document.getElementById('plantsGrid');
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      grid.innerHTML = '';
+
+      const filtered = plantsData.filter(plant => {
+        const matchesCat =
+          currentCategory === 'הכל' ||
+          (currentCategory === 'מבצע' && plant.badge === 'מבצע') ||
+          plant.category === currentCategory;
+        const matchesSearch =
+          plant.name.toLowerCase().includes(query) ||
+          plant.description.toLowerCase().includes(query);
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;font-size:1.2rem;">לא נמצאו צמחים התואמים לחיפוש.</p>';
+        return;
+      }
+
+      filtered.forEach(plant => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          ${plant.badge ? `<span class="badge ${plant.badge !== 'מבצע' ? 'new' : ''}">${plant.badge}</span>` : ''}
+          <img src="${plant.image}" alt="${plant.name}" onclick="location.href='product.html?id=${plant.id}'">
+          <div class="card-body">
+            <span class="card-cat">${plant.category}</span>
+            <a href="product.html?id=${plant.id}" class="card-title">${plant.name}</a>
+            <div class="care-tags">☀️ ${plant.light} | 💧 ${plant.water}</div>
+            <div class="price-row">
+              <div>
+                <span class="price">₪${plant.price}</span>
+                ${plant.oldPrice ? `<span class="old-price">₪${plant.oldPrice}</span>` : ''}
+              </div>
+              <button class="btn-add" onclick="addToCart(${plant.id}, '${plant.sizes[0]}')">+ לסל</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function filterCategory(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll('#categoryNav button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderPlants();
+    }
+
+    function addToCart(id, size) {
+      const plant = plantsData.find(p => p.id === id);
+      const existing = cart.find(item => item.id === id && item.size === size);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: plant.id, name: plant.name, price: plant.price, size: size, qty: 1 });
+      }
+      saveAndRenderCart();
+      document.getElementById('cartDrawer').classList.add('open');
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      saveAndRenderCart();
+    }
+
+    function saveAndRenderCart() {
+      localStorage.setItem('plantCart', JSON.stringify(cart));
+      const container = document.getElementById('cartItems');
+      const countEl = document.getElementById('cartCount');
+      const totalEl = document.getElementById('cartTotal');
+
+      container.innerHTML = '';
+      let total = 0;
+      let count = 0;
+
+      if (cart.length === 0) {
+        container.innerHTML = '<p style="color:#6b7280;text-align:center;margin-top:20px;">הסל ריק כרגע.</p>';
+      } else {
+        cart.forEach((item, idx) => {
+          total += item.price * item.qty;
+          count += item.qty;
+          container.innerHTML += `
+            <div class="cart-item">
+              <div>
+                <strong>${item.name}</strong><br>
+                <small style="color:#6b7280;">גודל: ${item.size} | כמות: ${item.qty}</small>
+              </div>
+              <div>
+                <strong>₪${item.price * item.qty}</strong>
+                <button onclick="removeFromCart(${idx})" style="background:none;border:none;color:#dc2626;cursor:pointer;margin-right:8px;">🗑️</button>
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      countEl.textContent = count;
+      totalEl.textContent = total;
+    }
+
+    function toggleCart() {
+      document.getElementById('cartDrawer').classList.toggle('open');
+    }
+
+    function checkout() {
+      if (cart.length === 0) return alert('הסל שלך ריק!');
+      alert('תודה על הזמנתך ממשתלת הגן הבוטני! הצמחים בדרך אליך 🌿');
+      cart = [];
+      saveAndRenderCart();
+      toggleCart();
+    }
+
+    /* פונקציות נגישות */
+    function toggleA11y() {
+      document.getElementById('a11yPanel').classList.toggle('open');
+    }
+    function changeFontSize(dir) {
+      fontScale = Math.min(140, Math.max(80, fontScale + dir * 10));
+      document.documentElement.style.fontSize = fontScale + '%';
+    }
+    function toggleBodyClass(cls) {
+      document.body.classList.toggle(cls);
+    }
+    function resetA11y() {
+      fontScale = 100;
+      document.documentElement.style.fontSize = '100%';
+      document.body.className = '';
+    }
+
+    renderPlants();
+    saveAndRenderCart();
+  </script>
+</body>
+</html>

@@ -33,7 +33,8 @@ body.high-contrast .card,
 body.high-contrast header,
 body.high-contrast footer,
 body.high-contrast .cart-drawer,
-body.high-contrast .product-detail-box {
+body.high-contrast .product-detail-box,
+body.high-contrast .modal-content {
   background-color: #111111 !important;
   color: #ffff00 !important;
   border: 2px solid #ffff00 !important;
@@ -54,6 +55,22 @@ body.highlight-headings h3 {
   color: #1b4332 !important;
   padding: 4px 8px;
   border-right: 4px solid #2d6a4f;
+}
+
+/* פס משלוחים עליון */
+.top-promo-bar {
+  background: var(--primary-dark);
+  color: #ecfdf5;
+  text-align: center;
+  padding: 7px 14px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+.top-promo-bar span.disclaimer {
+  display: block;
+  font-size: 0.75rem;
+  color: #a7f3d0;
+  margin-top: 2px;
 }
 
 /* סרגל נגישות */
@@ -102,6 +119,41 @@ body.highlight-headings h3 {
 }
 .a11y-panel button:hover {
   background: #d8f3dc;
+}
+
+/* כפתורים מרחפים ווטסאפ וטלפון */
+.floating-contact {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.float-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 50px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+  transition: transform 0.2s;
+  border: none;
+  cursor: pointer;
+}
+.float-btn:hover {
+  transform: scale(1.05);
+}
+.float-wa {
+  background: #25d366;
+}
+.float-phone {
+  background: #0284c7;
 }
 
 /* כותרת וניווט */
@@ -177,14 +229,14 @@ header {
   background: linear-gradient(135deg, #1b4332, #40916c);
   color: #fff;
   text-align: center;
-  padding: 50px 20px;
+  padding: 45px 20px;
 }
 .hero h1 {
-  font-size: 2.4rem;
+  font-size: 2.3rem;
   margin-bottom: 10px;
 }
 .hero p {
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   opacity: 0.95;
 }
 
@@ -283,6 +335,8 @@ header {
   border-radius: 8px;
   font-weight: bold;
   cursor: pointer;
+  text-decoration: none;
+  font-size: 0.9rem;
 }
 .btn-add:hover {
   background: var(--primary);
@@ -292,13 +346,13 @@ header {
 .cart-drawer {
   position: fixed;
   top: 0;
-  left: -380px;
-  width: 350px;
-  max-width: 90vw;
+  left: -400px;
+  width: 370px;
+  max-width: 92vw;
   height: 100vh;
   background: #fff;
-  box-shadow: 4px 0 20px rgba(0,0,0,0.2);
-  z-index: 1000;
+  box-shadow: 4px 0 20px rgba(0,0,0,0.25);
+  z-index: 1050;
   padding: 20px;
   display: flex;
   flex-direction: column;
@@ -322,9 +376,10 @@ header {
 .cart-item {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  padding: 10px 0;
+  align-items: flex-start;
+  padding: 12px 0;
   border-bottom: 1px solid var(--border);
+  gap: 8px;
 }
 .cart-footer {
   border-top: 2px solid var(--border);
@@ -332,7 +387,7 @@ header {
 }
 .checkout-btn {
   width: 100%;
-  padding: 12px;
+  padding: 13px;
   background: var(--primary);
   color: #fff;
   border: none;
@@ -341,6 +396,76 @@ header {
   font-weight: bold;
   cursor: pointer;
   margin-top: 10px;
+}
+.checkout-btn:hover {
+  background: var(--primary-dark);
+}
+
+/* חלון קופץ (Modal) לשליחת הזמנה / ניסוח וואטסאפ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 1200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-overlay.open {
+  display: flex;
+}
+.modal-content {
+  background: #fff;
+  border-radius: 16px;
+  max-width: 460px;
+  width: 100%;
+  padding: 24px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+  position: relative;
+}
+.modal-close {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+.send-options-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+.send-option-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+}
+.opt-wa { background: #25d366; }
+.opt-sms { background: #0284c7; }
+.opt-mail { background: #ea4335; }
+.rec-note {
+  background: #fef9c3;
+  border: 1px solid #fde047;
+  color: #854d0e;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  margin-top: 10px;
+  text-align: center;
+  font-weight: 600;
 }
 
 /* דף מוצר בודד */
@@ -365,24 +490,49 @@ header {
   max-height: 450px;
   object-fit: cover;
 }
+.option-group {
+  margin-bottom: 18px;
+}
+.option-group-title {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--text);
+}
 .size-options {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
-  margin: 12px 0 20px;
 }
 .size-btn {
-  padding: 8px 16px;
+  padding: 9px 14px;
   border: 2px solid var(--border);
   background: #fff;
   border-radius: 8px;
   cursor: pointer;
   font-weight: 600;
+  transition: 0.15s;
 }
 .size-btn.selected {
   border-color: var(--primary);
   background: #d8f3dc;
   color: var(--primary-dark);
+}
+.checkbox-addon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  background: #fafafa;
+}
+.checkbox-addon input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
 }
 .care-box {
   background: #f0fdf4;
@@ -396,6 +546,7 @@ footer {
   background: #1b4332;
   color: #fff;
   text-align: center;
-  padding: 25px 20px;
+  padding: 25px 20px 80px;
   margin-top: 50px;
 }
+

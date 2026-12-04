@@ -1,7 +1,7 @@
 ְְְְ:root {
   --primary: #2d6a4f;
-  --primary-dark: #1b4332;
-  --accent: #52b788;
+  --primary-dark: #081c15;
+  --accent: #2d6a4f;
   --bg: #f8faf9;
   --card-bg: #ffffff;
   --text: #1f2937;
@@ -46,7 +46,7 @@ body.highlight-links a,
 body.highlight-links button {
   outline: 2px dashed #ff6b00 !important;
   background-color: #fff3cd !important;
-  color: #000 !important;
+  color: #000000 !important;
 }
 body.highlight-headings h1,
 body.highlight-headings h2,
@@ -59,17 +59,18 @@ body.highlight-headings h3 {
 
 /* פס משלוחים עליון */
 .top-promo-bar {
-  background: var(--primary-dark);
-  color: #ecfdf5;
+  background-color: #ecfdf5;
+  color: #000000;
   text-align: center;
   padding: 7px 14px;
   font-size: 0.85rem;
   line-height: 1.4;
+  border-bottom: 1px solid #a7f3d0;
 }
 .top-promo-bar span.disclaimer {
   display: block;
   font-size: 0.75rem;
-  color: #a7f3d0;
+  color: #000000;
   margin-top: 2px;
 }
 
@@ -79,8 +80,8 @@ body.highlight-headings h3 {
   bottom: 20px;
   left: 20px;
   z-index: 1001;
-  background: var(--primary-dark);
-  color: #fff;
+  background-color: #081c15 !important;
+  color: #ffffff !important;
   border: none;
   border-radius: 50px;
   padding: 12px 18px;
@@ -95,8 +96,8 @@ body.highlight-headings h3 {
   bottom: 75px;
   left: 20px;
   z-index: 1001;
-  background: #fff;
-  border: 2px solid var(--primary);
+  background-color: #ffffff;
+  border: 2px solid #081c15;
   border-radius: 12px;
   padding: 15px;
   width: 240px;
@@ -109,16 +110,17 @@ body.highlight-headings h3 {
   display: flex;
 }
 .a11y-panel button {
-  padding: 8px;
+  padding: 8px 10px;
   border: 1px solid var(--border);
-  background: #f3f4f6;
+  background-color: #f3f4f6 !important;
+  color: #1f2937 !important;
   border-radius: 6px;
   cursor: pointer;
   text-align: right;
   font-weight: 600;
 }
 .a11y-panel button:hover {
-  background: #d8f3dc;
+  background-color: #d8f3dc !important;
 }
 
 /* כפתורים מרחפים ווטסאפ וטלפון */
@@ -138,7 +140,7 @@ body.highlight-headings h3 {
   gap: 9px;
   padding: 12px 18px;
   border-radius: 50px;
-  color: #fff;
+  color: #ffffff !important;
   text-decoration: none;
   font-weight: bold;
   font-size: 0.95rem;
@@ -151,10 +153,10 @@ body.highlight-headings h3 {
   transform: scale(1.05);
 }
 .float-wa {
-  background: #25d366;
+  background-color: #25d366 !important;
 }
 .float-phone {
-  background: #0284c7;
+  background-color: #0284c7 !important;
 }
 .wa-icon {
   width: 22px;
@@ -165,7 +167,7 @@ body.highlight-headings h3 {
 
 /* כותרת וניווט */
 header {
-  background: #ffffff;
+  background-color: #ffffff;
   border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
@@ -185,7 +187,7 @@ header {
 .logo {
   font-size: 1.6rem;
   font-weight: 800;
-  color: var(--primary);
+  color: #081c15;
   text-decoration: none;
 }
 .nav-links {
@@ -195,24 +197,24 @@ header {
 }
 .nav-links button {
   display: inline-block;
-  background: #081c15;
+  background-color: #081c15 !important;
   border: none;
   padding: 8px 14px;
   font-size: 1rem;
   font-weight: 600;
-  color: #ffffff;
+  color: #ffffff !important;
   cursor: pointer;
   border-radius: 20px;
   transition: 0.2s;
 }
 .nav-links button:hover {
-  background: #05120d;
-  color: #ffffff;
+  background-color: #05120d !important;
+  color: #ffffff !important;
 }
 .nav-links button.active {
-  background: #1b4332;
+  background-color: #1b4332 !important;
   outline: 2px solid #52b788;
-  color: #ffffff;
+  color: #ffffff !important;
 }
 .header-actions {
   display: flex;
@@ -225,21 +227,25 @@ header {
   border-radius: 20px;
   font-size: 0.95rem;
   width: 200px;
+  background-color: #ffffff;
 }
 .cart-btn {
-  background: var(--primary);
-  color: #fff;
+  background-color: #081c15 !important;
+  color: #ffffff !important;
   border: none;
   padding: 9px 16px;
   border-radius: 20px;
   font-weight: bold;
   cursor: pointer;
 }
+.cart-btn:hover {
+  background-color: #1b4332 !important;
+}
 
 /* באנר ראשי */
 .hero {
   background: linear-gradient(135deg, #1b4332, #40916c);
-  color: #fff;
+  color: #ffffff;
   text-align: center;
   padding: 45px 20px;
 }
@@ -264,7 +270,7 @@ header {
   gap: 24px;
 }
 .card {
-  background: var(--card-bg);
+  background-color: var(--card-bg);
   border-radius: 14px;
   overflow: hidden;
   border: 1px solid var(--border);
@@ -323,7 +329,7 @@ header {
 .price {
   font-size: 1.25rem;
   font-weight: 800;
-  color: var(--primary-dark);
+  color: #081c15;
 }
 .old-price {
   text-decoration: line-through;
@@ -332,8 +338,9 @@ header {
   margin-right: 6px;
 }
 .btn-add {
-  background: var(--accent);
-  color: #fff;
+  display: inline-block;
+  background-color: #2d6a4f !important;
+  color: #ffffff !important;
   border: none;
   padding: 8px 14px;
   border-radius: 8px;
@@ -343,7 +350,7 @@ header {
   font-size: 0.9rem;
 }
 .btn-add:hover {
-  background: var(--primary);
+  background-color: #081c15 !important;
 }
 
 /* עגלת קניות נשלפת */
@@ -354,7 +361,7 @@ header {
   width: 370px;
   max-width: 92vw;
   height: 100vh;
-  background: #fff;
+  background-color: #ffffff;
   box-shadow: 4px 0 20px rgba(0,0,0,0.25);
   z-index: 1050;
   padding: 20px;
@@ -372,6 +379,16 @@ header {
   border-bottom: 1px solid var(--border);
   padding-bottom: 12px;
 }
+.cart-header button {
+  background-color: #f3f4f6 !important;
+  color: #1f2937 !important;
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  cursor: pointer;
+}
 .cart-items {
   flex-grow: 1;
   overflow-y: auto;
@@ -385,6 +402,16 @@ header {
   border-bottom: 1px solid var(--border);
   gap: 8px;
 }
+.cart-item button {
+  background-color: #fee2e2 !important;
+  color: #dc2626 !important;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 4px;
+  font-weight: bold;
+}
 .cart-footer {
   border-top: 2px solid var(--border);
   padding-top: 15px;
@@ -392,8 +419,8 @@ header {
 .checkout-btn {
   width: 100%;
   padding: 13px;
-  background: var(--primary);
-  color: #fff;
+  background-color: #081c15 !important;
+  color: #ffffff !important;
   border: none;
   border-radius: 8px;
   font-size: 1.05rem;
@@ -406,7 +433,7 @@ header {
   gap: 8px;
 }
 .checkout-btn:hover {
-  background: var(--primary-dark);
+  background-color: #1b4332 !important;
 }
 
 /* חלון קופץ (Modal) לשליחת הזמנה / ניסוח וואטסאפ */
@@ -424,7 +451,7 @@ header {
   display: flex;
 }
 .modal-content {
-  background: #fff;
+  background-color: #ffffff;
   border-radius: 16px;
   max-width: 460px;
   width: 100%;
@@ -436,12 +463,14 @@ header {
   position: absolute;
   top: 14px;
   left: 16px;
-  background: none;
-  border: none;
-  font-size: 1.1rem;
+  background-color: #f3f4f6 !important;
+  color: #1f2937 !important;
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.9rem;
   font-weight: bold;
   cursor: pointer;
-  color: var(--muted);
 }
 .send-options-grid {
   display: flex;
@@ -456,18 +485,18 @@ header {
   gap: 10px;
   padding: 12px;
   border-radius: 10px;
-  color: #fff;
+  color: #ffffff !important;
   text-decoration: none;
   font-weight: bold;
   font-size: 1rem;
   border: none;
   cursor: pointer;
 }
-.opt-wa { background: #25d366; }
-.opt-sms { background: #0284c7; }
-.opt-mail { background: #ea4335; }
+.opt-wa { background-color: #25d366 !important; }
+.opt-sms { background-color: #0284c7 !important; }
+.opt-mail { background-color: #ea4335 !important; }
 .rec-note {
-  background: #fef9c3;
+  background-color: #fef9c3;
   border: 1px solid #fde047;
   color: #854d0e;
   padding: 8px 12px;
@@ -480,7 +509,7 @@ header {
 
 /* דף מוצר בודד */
 .product-detail-box {
-  background: #fff;
+  background-color: #ffffff;
   border-radius: 16px;
   padding: 30px;
   border: 1px solid var(--border);
@@ -517,16 +546,20 @@ header {
 .size-btn {
   padding: 9px 14px;
   border: 2px solid var(--border);
-  background: #fff;
+  background-color: #f3f4f6 !important;
+  color: #1f2937 !important;
   border-radius: 8px;
   cursor: pointer;
   font-weight: 600;
   transition: 0.15s;
 }
+.size-btn:hover {
+  background-color: #e5e7eb !important;
+}
 .size-btn.selected {
-  border-color: var(--primary);
-  background: #d8f3dc;
-  color: var(--primary-dark);
+  border-color: #081c15 !important;
+  background-color: #d8f3dc !important;
+  color: #081c15 !important;
 }
 .checkbox-addon {
   display: flex;
@@ -537,15 +570,15 @@ header {
   border-radius: 10px;
   cursor: pointer;
   font-weight: 600;
-  background: #fafafa;
+  background-color: #f9fafb;
 }
 .checkbox-addon input {
   width: 18px;
   height: 18px;
-  accent-color: var(--primary);
+  accent-color: #081c15;
 }
 .care-box {
-  background: #f0fdf4;
+  background-color: #f0fdf4;
   border: 1px solid #bbf7d0;
   padding: 14px;
   border-radius: 10px;
@@ -553,8 +586,8 @@ header {
 }
 
 footer {
-  background: #1b4332;
-  color: #fff;
+  background-color: #081c15;
+  color: #ffffff;
   text-align: center;
   padding: 25px 20px 80px;
   margin-top: 50px;
